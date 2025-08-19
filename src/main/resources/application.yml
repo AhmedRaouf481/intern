@@ -1,0 +1,7 @@
+spring:
+  application:
+    name:
+      intern
+server:
+  port: 8081
+
