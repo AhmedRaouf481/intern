@@ -7,6 +7,7 @@ import com.hypercell.orange.mff.intern.repository.UserRepo;
 import com.hypercell.orange.mff.intern.services.api.UserServiceAPI;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -17,17 +18,24 @@ public class UserServiceImpl implements UserServiceAPI {
 
     @Override
     public User getUser(String username) {
-        return null;
+         Optional<User> user =  userRepo.findByUsername(username);
+         if(user.isPresent()){
+             return user.get();
+         }
+         else {
+             return null;
+         }
+
     }
 
     @Override
     public List<User> getUsers() {
-        return userRepo.getUsers();
+        return userRepo.findAll();
     }
 
     @Override
     public void addUser(User user) {
-        userRepo.addUser(user);
+        userRepo.save(user);
     }
 
     @Override

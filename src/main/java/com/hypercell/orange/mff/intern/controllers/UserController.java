@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import com.hypercell.orange.mff.intern.services.api.UserServiceAPI;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/user")
@@ -25,5 +26,14 @@ public class UserController {
     @GetMapping
     public ResponseEntity<List<User>> showUsers() {
         return ResponseEntity.ok(userServiceApi.getUsers());
+    }
+
+    @GetMapping("/{username}")
+    public ResponseEntity<User> getUserById(@PathVariable("username") String x) {
+        User user = userServiceApi.getUser(x);
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(userServiceApi.getUser(x));
     }
 }
