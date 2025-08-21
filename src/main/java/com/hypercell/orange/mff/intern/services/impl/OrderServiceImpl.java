@@ -2,7 +2,10 @@ package com.hypercell.orange.mff.intern.services.impl;
 
 import com.hypercell.orange.mff.intern.domain.Order;
 import com.hypercell.orange.mff.intern.domain.dto.OrderStatusUpdateDTO;
+import com.hypercell.orange.mff.intern.exception.ErrorCode;
+import com.hypercell.orange.mff.intern.exception.ValidationException;
 import com.hypercell.orange.mff.intern.repository.OrderRepo;
+import com.hypercell.orange.mff.intern.repository.UserRepo;
 import com.hypercell.orange.mff.intern.services.api.OrderServiceAPI;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,6 +17,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderServiceAPI {
     private final OrderRepo orderRepo;
+    private final UserRepo userRepo;
+
     @Override
     public Order getOrder(Long id) {
         return orderRepo.findById(id).get();
@@ -25,7 +30,16 @@ public class OrderServiceImpl implements OrderServiceAPI {
     }
 
     @Override
-    public void addOrder(Order order) {
+    public void addOrder(Order order) throws ValidationException {
+        if (order.getQuantity() < 1) {
+            throw new ValidationException(ErrorCode.QUANTITY_INVALID, "Quantity must be greater than 1");
+        }
+        if (order.getQuantity() >= 10) {
+            throw new ValidationException(ErrorCode.QUANTITY_INVALID, "Quantity must not be greater than 10");
+        }
+        if (!userRepo.existsById(order.getUserId())) {
+            throw new ValidationException(ErrorCode.USER_NOT_FOUND);
+        }
         orderRepo.save(order);
     }
 

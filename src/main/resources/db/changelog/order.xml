@@ -17,13 +17,46 @@
                 <constraints nullable="false"/>
             </column>
             <column name="product_name" type="VARCHAR(150)">
-                <constraints nullable="false" />
+                <constraints nullable="false"/>
             </column>
             <column name="qty" type="int">
-                <constraints nullable="false" />
+                <constraints nullable="false"/>
             </column>
             <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
         </createTable>
     </changeSet>
-
+    <changeSet id="1755763430239-1" author="Ahmed Mehanna">
+        <addColumn tableName="orders">
+            <column name="status" type="varchar(20)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="1755764065834-1" author="Ahmed Mehanna">
+        <createTable tableName="order_status">
+            <column name="id" type="smallint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(20)"/>
+        </createTable>
+        <delete tableName="orders"/>
+        <modifyDataType tableName="orders" columnName="status" newDataType="smallint"/>
+    </changeSet>
+    <changeSet id="1755764245744-1" author="Ahmed Mehanna">
+        <insert tableName="order_status">
+            <column name="id" value="1"/>
+            <column name="name" value="Pending"/>
+        </insert>
+        <insert tableName="order_status">
+            <column name="id" value="2"/>
+            <column name="name" value="Shipped"/>
+        </insert>
+        <insert tableName="order_status">
+            <column name="id" value="3"/>
+            <column name="name" value="Delivered"/>
+        </insert>
+    </changeSet>
+    <changeSet id="1755764692173-1" author="Ahmed Mehanna">
+        <addForeignKeyConstraint baseTableName="orders" baseColumnNames="status" constraintName="orders_status_fk"
+                                 referencedTableName="order_status"
+                                 referencedColumnNames="id"/>
+    </changeSet>
 </databaseChangeLog>

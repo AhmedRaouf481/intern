@@ -1,10 +1,9 @@
 package com.hypercell.orange.mff.intern.domain;
 
+import com.hypercell.orange.mff.intern.domain.converter.OrderStatusConverter;
 import com.hypercell.orange.mff.intern.domain.enums.OrderStatus;
 import jakarta.persistence.*;
 import lombok.Data;
-
-import java.util.List;
 
 @Data
 @Entity
@@ -21,7 +20,7 @@ public class Order {
     private Integer quantity;
 
     @Column(name = "status")
-    @Enumerated(EnumType.STRING)
+    @Convert(converter = OrderStatusConverter.class)
     private OrderStatus status =  OrderStatus.PENDING;
 
     @Column(name = "user_id")

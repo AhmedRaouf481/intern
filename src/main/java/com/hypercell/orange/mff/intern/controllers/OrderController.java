@@ -2,6 +2,7 @@ package com.hypercell.orange.mff.intern.controllers;
 
 import com.hypercell.orange.mff.intern.domain.Order;
 import com.hypercell.orange.mff.intern.domain.dto.OrderStatusUpdateDTO;
+import com.hypercell.orange.mff.intern.exception.ValidationException;
 import com.hypercell.orange.mff.intern.services.api.OrderServiceAPI;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,7 +19,7 @@ public class OrderController {
 
 
     @PostMapping
-    public ResponseEntity<Order> addOrder(@RequestBody Order order) {
+    public ResponseEntity<Order> addOrder(@RequestBody Order order) throws ValidationException {
          orderServiceApi.addOrder(order);
          return ResponseEntity.status(HttpStatus.CREATED).build();
     }
