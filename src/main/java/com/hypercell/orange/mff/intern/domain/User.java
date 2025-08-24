@@ -1,9 +1,7 @@
 package com.hypercell.orange.mff.intern.domain;
 
 import jakarta.persistence.*;
-import lombok.*;
-
-import java.util.List;
+import lombok.Data;
 
 @Data
 @Entity
@@ -12,7 +10,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "username",unique = true)
+    @Column(name = "username", unique = true)
     private String username;
     @Column(name = "password")
     private String password;

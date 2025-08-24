@@ -1,6 +1,7 @@
 package com.hypercell.orange.mff.intern.services.impl;
 
 import com.hypercell.orange.mff.intern.domain.Order;
+import com.hypercell.orange.mff.intern.domain.User;
 import com.hypercell.orange.mff.intern.domain.dto.OrderStatusUpdateDTO;
 import com.hypercell.orange.mff.intern.exception.ErrorCode;
 import com.hypercell.orange.mff.intern.exception.ValidationException;
@@ -37,9 +38,11 @@ public class OrderServiceImpl implements OrderServiceAPI {
         if (order.getQuantity() >= 10) {
             throw new ValidationException(ErrorCode.QUANTITY_INVALID, "Quantity must not be greater than 10");
         }
-        if (!userRepo.existsById(order.getUserId())) {
+        if (!userRepo.existsById(order.getUser().getId())) {
             throw new ValidationException(ErrorCode.USER_NOT_FOUND);
         }
+        User user = userRepo.findByUsername("mehanna").get();
+        order.setUser(user);
         orderRepo.save(order);
     }
 
